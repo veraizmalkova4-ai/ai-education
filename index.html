@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Education — интерактивная образовательная платформа об искусственном интеллекте.">
+    <title>AI Education — Исследуй ИИ</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="header" id="top">
+    <a href="#top" class="logo"><span>◈</span> AI EDUCATION</a>
+
+    <nav class="navigation" id="navigation">
+        <a href="#about">О проекте</a>
+        <a href="#ai-team">AI Team</a>
+        <a href="#ai-test">AI Test</a>
+        <a href="#ai-investigation">Investigation</a>
+        <a href="#laboratory">Laboratory</a>
+        <a href="#research">Research</a>
+        <a href="#footer">Контакты</a>
+    </nav>
+
+    <button class="menu-button" id="menuButton" aria-label="Открыть меню" aria-expanded="false" aria-controls="navigation">☰</button>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tag"><span class="status-dot"></span> ИНТЕРАКТИВНАЯ ПЛАТФОРМА ОБ ИИ</div>
+
+            <h1>Насколько хорошо<br>ты знаешь <span>ИИ?</span></h1>
+
+            <p class="hero-description">
+                Разберись, как устроен искусственный интеллект, проверь его ответы и научись замечать границы его возможностей.
+            </p>
+
+            <a href="#sections" class="main-button">Начать исследование <span>↗</span></a>
+            <div class="hero-note">ИССЛЕДУЙ. ПРОВЕРЯЙ. УЧИСЬ.</div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="orb"><div class="orb-inner">AI</div></div>
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="visual-caption">ARTIFICIAL INTELLIGENCE</div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="section-label">01 / О ПРОЕКТЕ</div>
+        <h2>Искусственный интеллект — <span>инструмент или замена мышлению?</span></h2>
+        <p>
+            AI Education — интерактивная образовательная платформа,
+            которая помогает разобраться, как работает искусственный
+            интеллект, в чём его возможности и ограничения.
+        </p>
+    </section>
+
+    <section class="ai-team" id="ai-team">
+        <div class="section-label">02 / AI TEAM</div>
+        <h2>Выбери своего <span>помощника</span></h2>
+        <p class="team-description">
+            Три помощника. Три направления. Выбери того,
+            кто поможет тебе исследовать искусственный интеллект.
+        </p>
+        <p class="scripted-notice"><strong>Важно:</strong> это учебные сценарные помощники с подготовленными ответами. Они не подключены к генеративным моделям и не отправляют введённый текст в интернет.</p>
+
+        <div class="team-cards">
+            <article class="team-card">
+                <div class="team-card-top"><span class="team-number">01</span><span class="team-icon">◈</span></div>
+                <h3>EDU</h3>
+                <span class="team-role">УЧИТЕЛЬ</span>
+                <p>Объясняет, как работает искусственный интеллект, как обучаются нейросети и каким образом ИИ создаёт ответы.</p>
+                <button class="team-button" data-open-bot="edu">Выбрать помощника <span>↗</span></button>
+            </article>
+
+            <article class="team-card">
+                <div class="team-card-top"><span class="team-number">02</span><span class="team-icon">⌬</span></div>
+                <h3>ATLAS</h3>
+                <span class="team-role">ИССЛЕДОВАТЕЛЬ</span>
+                <p>Рассказывает об истории искусственного интеллекта, его развитии, современных технологиях и будущем.</p>
+                <button class="team-button" data-open-bot="atlas">Выбрать помощника <span>↗</span></button>
+            </article>
+
+            <article class="team-card">
+                <div class="team-card-top"><span class="team-number">03</span><span class="team-icon">⬡</span></div>
+                <h3>GUARD</h3>
+                <span class="team-role">БЕЗОПАСНОСТЬ</span>
+                <p>Объясняет риски использования ИИ, защиту личных данных, ошибки нейросетей и правила безопасной работы.</p>
+                <button class="team-button" data-open-bot="guard">Выбрать помощника <span>↗</span></button>
+            </article>
+        </div>
+
+        <div class="bot-chat-container" id="botChatContainer" hidden>
+            <section class="bot-chat" id="chat-edu" hidden>
+                <div class="bot-chat-header">
+                    <div><span class="chat-bot-name">EDU</span><span class="chat-bot-description">Учитель</span></div>
+                    <div class="chat-header-actions"><button class="clear-chat" data-clear-chat="edu">Очистить</button><button class="close-chat" data-close-chat aria-label="Закрыть чат">×</button></div>
+                </div>
+                <div class="chat-messages" id="messages-edu"></div>
+                <div class="chat-options" id="options-edu"></div>
+                <form class="chat-input-form" data-chat-form="edu"><label class="visually-hidden" for="input-edu">Вопрос помощнику EDU</label><input id="input-edu" name="question" type="text" maxlength="240" placeholder="Введи вопрос по теме ИИ" autocomplete="off"><button class="small-button" type="submit">Отправить</button></form>
+            </section>
+
+            <section class="bot-chat" id="chat-atlas" hidden>
+                <div class="bot-chat-header">
+                    <div><span class="chat-bot-name">ATLAS</span><span class="chat-bot-description">Исследователь</span></div>
+                    <div class="chat-header-actions"><button class="clear-chat" data-clear-chat="atlas">Очистить</button><button class="close-chat" data-close-chat aria-label="Закрыть чат">×</button></div>
+                </div>
+                <div class="chat-messages" id="messages-atlas"></div>
+                <div class="chat-options" id="options-atlas"></div>
+                <form class="chat-input-form" data-chat-form="atlas"><label class="visually-hidden" for="input-atlas">Вопрос помощнику ATLAS</label><input id="input-atlas" name="question" type="text" maxlength="240" placeholder="Введи вопрос по теме ИИ" autocomplete="off"><button class="small-button" type="submit">Отправить</button></form>
+            </section>
+
+            <section class="bot-chat" id="chat-guard" hidden>
+                <div class="bot-chat-header">
+                    <div><span class="chat-bot-name">GUARD</span><span class="chat-bot-description">Безопасность</span></div>
+                    <div class="chat-header-actions"><button class="clear-chat" data-clear-chat="guard">Очистить</button><button class="close-chat" data-close-chat aria-label="Закрыть чат">×</button></div>
+                </div>
+                <div class="chat-messages" id="messages-guard"></div>
+                <div class="chat-options" id="options-guard"></div>
+                <form class="chat-input-form" data-chat-form="guard"><label class="visually-hidden" for="input-guard">Вопрос помощнику GUARD</label><input id="input-guard" name="question" type="text" maxlength="240" placeholder="Введи вопрос по теме ИИ" autocomplete="off"><button class="small-button" type="submit">Отправить</button></form>
+            </section>
+        </div>
+    </section>
+
+    <section class="sections" id="sections">
+        <div class="section-label">03 / ИССЛЕДУЙ</div>
+        <h2>Открой мир ИИ</h2>
+
+        <div class="cards">
+            <a href="#ai-test" class="card">
+                <span class="card-number">01</span><span class="card-icon">◈</span>
+                <h3>Проверь свои знания</h3>
+                <p>Насколько хорошо ты разбираешься в искусственном интеллекте?</p>
+                <span class="card-arrow">↗</span>
+            </a>
+
+            <a href="#ai-investigation" class="card">
+                <span class="card-number">02</span><span class="card-icon">⌕</span>
+                <h3>Разоблачение ИИ</h3>
+                <p>Находи ошибки, выдуманные факты и противоречия в ответах нейросетей.</p>
+                <span class="card-arrow">↗</span>
+            </a>
+
+            <a href="#laboratory" class="card">
+                <span class="card-number">03</span><span class="card-icon">⌬</span>
+                <h3>Лаборатория</h3>
+                <p>Проводить эксперименты и проверять гипотезы.</p>
+                <span class="card-arrow">↗</span>
+            </a>
+
+            <a href="#research" class="card">
+                <span class="card-number">04</span><span class="card-icon">▥</span>
+                <h3>Исследования</h3>
+                <p>Изучай результаты и реальные данные.</p>
+                <span class="card-arrow">↗</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="ai-test" id="ai-test">
+        <div class="section-label">04 / AI TEST</div>
+        <h2>Проверь, насколько хорошо ты <span>знаешь ИИ</span></h2>
+        <p class="test-description">
+            Десять вопросов. Четыре варианта ответа.
+            Проверь свои знания и узнай, насколько хорошо
+            ты разбираешься в искусственном интеллекте.
+        </p>
+
+        <div class="test-container">
+            <div class="test-intro" id="testIntro">
+                <span class="test-icon">◈</span>
+                <h3>Готов проверить себя?</h3>
+                <p>Тест охватывает устройство ИИ, его возможности, ограничения и безопасность.</p>
+                <button class="main-button" id="startTestButton">Начать тест <span>↗</span></button>
+            </div>
+
+            <div class="test-quiz" id="testQuiz" hidden>
+                <div class="test-progress">
+                    <span id="questionCounter">ВОПРОС 01 / 10</span>
+                    <span id="questionProgress">10%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+                <h3 class="question-text" id="questionText"></h3>
+                <div class="answer-options" id="answerOptions"></div>
+                <div class="answer-feedback" id="answerFeedback" hidden></div>
+                <button class="main-button" id="nextQuestionButton" hidden>Следующий вопрос <span>↗</span></button>
+            </div>
+
+            <div class="test-result" id="testResult" hidden>
+                <span class="test-icon">◈</span>
+                <h3>Тест завершён</h3>
+                <div class="result-score" id="resultScore">0 / 10</div>
+                <div class="test-result-stats"><span>ПРАВИЛЬНО <strong id="testCorrectCount">0</strong></span><span>ОШИБКИ <strong id="testWrongCount">0</strong></span><span>РЕЗУЛЬТАТ <strong id="testPercent">0%</strong></span></div>
+                <p id="resultMessage"></p>
+                <button class="main-button" id="restartTestButton">Пройти ещё раз <span>↻</span></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-investigation" id="ai-investigation">
+        <div class="section-label">05 / AI INVESTIGATION</div>
+        <h2>Расследуй. <span>Проверяй. Находи ошибки.</span></h2>
+        <p class="investigation-description">
+            Десять сложных расследований, в которых тебе предстоит
+            анализировать ответы искусственного интеллекта,
+            проверять факты и находить ошибки в рассуждениях.
+        </p>
+
+        <div class="investigation-container">
+            <div class="investigation-intro" id="investigationIntro">
+                <span class="investigation-icon">⌕</span>
+                <h3>Начни расследование</h3>
+                <p>
+                    ИИ может звучать убедительно, даже когда ошибается.
+                    Изучи его ответы, сопоставь их с материалами
+                    и определи, где скрывается проблема.
+                </p>
+
+                <div class="investigation-meta">
+                    <div><span>ЗАДАНИЙ</span><strong>10</strong></div>
+                    <div><span>СЛОЖНОСТЬ</span><strong>HARD</strong></div>
+                    <div><span>ФОРМАТ</span><strong>TEXT</strong></div>
+                </div>
+
+                <p class="investigation-notice">
+                    Без подсказок и таймера. Можно пропустить задание.
+                    После каждого ответа ты получишь подробный разбор.
+                </p>
+                <button class="main-button" id="startInvestigationButton">Начать расследование <span>↗</span></button>
+            </div>
+
+            <div class="investigation-quiz" id="investigationQuiz" hidden>
+                <div class="investigation-progress">
+                    <span id="investigationCounter">ЗАДАНИЕ 01 / 10</span>
+                    <span id="investigationProgressText">10%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="investigationProgressFill"></div></div>
+
+                <div class="investigation-question-heading">
+                    <span class="investigation-task-label" id="investigationTaskLabel"></span>
+                    <h3 id="investigationQuestionTitle"></h3>
+                    <p id="investigationTheme"></p>
+                </div>
+
+                <div class="investigation-material">
+                    <div class="investigation-material-heading">ОТВЕТ ИСКУССТВЕННОГО ИНТЕЛЛЕКТА</div>
+                    <p id="investigationAiAnswer"></p>
+                </div>
+
+                <div class="investigation-evidence">
+                    <div class="investigation-material-heading">МАТЕРИАЛЫ РАССЛЕДОВАНИЯ</div>
+                    <div id="investigationEvidence"></div>
+                </div>
+
+                <div class="investigation-main-question">
+                    <span class="analysis-label">ТВОЯ ЗАДАЧА</span>
+                    <p id="investigationQuestion"></p>
+                </div>
+
+                <div class="investigation-options" id="investigationOptions"></div>
+
+                <div class="investigation-feedback" id="investigationFeedback" hidden>
+                    <div class="investigation-feedback-heading" id="investigationFeedbackHeading"></div>
+                    <p id="investigationFeedbackText"></p>
+                    <div class="investigation-analysis">
+                        <div>
+                            <span class="analysis-label">ПОДРОБНЫЙ РАЗБОР</span>
+                            <p id="investigationAnalysis"></p>
+                        </div>
+                        <div>
+                            <span class="analysis-label">ВЫВОД</span>
+                            <p id="investigationConclusion"></p>
+                        </div>
+                    </div>
+                    <p class="investigation-source-note" id="investigationSourceNote"></p>
+                </div>
+
+                <div class="investigation-actions">
+                    <button class="investigation-skip" id="skipInvestigationButton">Пропустить задание</button>
+                    <button class="main-button" id="nextInvestigationButton" hidden>Следующее расследование <span>↗</span></button>
+                </div>
+            </div>
+
+            <div class="investigation-result" id="investigationResult" hidden>
+                <span class="investigation-icon">⌕</span>
+                <h3>Расследование завершено</h3>
+                <div class="investigation-final-score" id="investigationFinalScore">0 / 10</div>
+                <div class="investigation-statistics">
+                    <div><span>ПРАВИЛЬНО</span><strong id="investigationCorrect">0</strong></div>
+                    <div><span>ОШИБКИ</span><strong id="investigationWrong">0</strong></div>
+                    <div><span>ПРОПУЩЕНО</span><strong id="investigationSkipped">0</strong></div>
+                </div>
+                <p id="investigationResultMessage"></p>
+                <button class="main-button" id="restartInvestigationButton">Пройти ещё раз <span>↻</span></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="laboratory" id="laboratory">
+        <div class="section-label">06 / AI LABORATORY</div>
+        <h2>Лаборатория <span>ИИ</span></h2>
+        <p class="section-lead">Исследуй принципы обучения, ошибки и влияние данных в небольших учебных симуляциях. Это наглядные модели, а не реальные нейросети.</p>
+        <div class="lab-grid">
+            <article class="lab-card"><span class="lab-number">ЭКСПЕРИМЕНТ 01</span><h3>Как модель учится</h3><p>Меняй число примеров и запускай простую модель, которая ищет порог между двумя классами.</p><label for="trainingExamples">Учебные примеры: <strong id="trainingExamplesValue">4</strong></label><input id="trainingExamples" type="range" min="2" max="8" value="4"><div class="lab-example-strip" id="trainingExampleStrip" aria-live="polite"></div><button class="small-button" id="trainModelButton" type="button">Запустить обучение</button><div class="lab-output" id="trainingOutput" aria-live="polite">Выбери число примеров и запусти симуляцию.</div><button class="text-button" data-reset-lab="training" type="button">Сбросить</button></article>
+            <article class="lab-card"><span class="lab-number">ЭКСПЕРИМЕНТ 02</span><h3>Найди ошибку в ответе</h3><p>Сопоставь утверждение с фактами и выбери, что не так.</p><div class="lab-case-counter" id="labCaseCounter">Пример 1 / 3</div><blockquote class="lab-claim" id="labClaim"></blockquote><div class="lab-options" id="labOptions"></div><div class="lab-output" id="labCaseFeedback" aria-live="polite" hidden></div><div class="lab-actions"><button class="small-button" id="nextLabCaseButton" type="button" hidden>Следующий пример</button><button class="text-button" data-reset-lab="cases" type="button">Сбросить</button></div></article>
+            <article class="lab-card"><span class="lab-number">ЭКСПЕРИМЕНТ 03</span><h3>Качество данных</h3><p>Представь, что модель учится распознавать два класса. Попробуй изменить объём и баланс учебных примеров.</p><label for="datasetSize">Объём данных: <strong id="datasetSizeValue">50</strong></label><input id="datasetSize" type="range" min="10" max="100" step="10" value="50"><label for="classBalance">Доля примеров класса A: <strong id="classBalanceValue">50%</strong></label><input id="classBalance" type="range" min="10" max="90" step="10" value="50"><button class="small-button" id="evaluateDataButton" type="button">Оценить набор данных</button><div class="lab-output" id="dataQualityOutput" aria-live="polite">Измени параметры и посмотри, как они влияют на учебную симуляцию.</div><button class="text-button" data-reset-lab="data" type="button">Сбросить</button></article>
+            <article class="lab-card"><span class="lab-number">ЭКСПЕРИМЕНТ 04</span><h3>Проверь утверждение</h3><p>Определи, что именно можно заключить из формулировки.</p><div class="lab-case-counter" id="claimCounter">Утверждение 1 / 5</div><blockquote class="lab-claim" id="claimText"></blockquote><p class="lab-evidence" id="claimEvidence"></p><div class="lab-options lab-claim-options" id="claimOptions"></div><div class="lab-output" id="claimFeedback" aria-live="polite" hidden></div><div class="lab-actions"><button class="small-button" id="nextClaimButton" type="button" hidden>Следующее утверждение</button><button class="text-button" data-reset-lab="claims" type="button">Сбросить</button></div></article>
+        </div>
+    </section>
+
+    <section class="research" id="research">
+        <div class="section-label">07 / RESEARCH</div>
+        <h2>Исследования <span>и данные</span></h2>
+        <p class="section-lead">Короткие обзоры по семи темам. Числа и выводы сопровождаются ссылками на первичные материалы; результаты исследований не всегда переносятся на реальные условия.</p>
+        <div class="research-filters" role="group" aria-label="Фильтр тем исследований"><button class="filter-button active" data-research-filter="all" aria-pressed="true">Все темы</button><button class="filter-button" data-research-filter="education" aria-pressed="false">Образование</button><button class="filter-button" data-research-filter="science" aria-pressed="false">Наука</button><button class="filter-button" data-research-filter="medicine" aria-pressed="false">Медицина</button><button class="filter-button" data-research-filter="generative" aria-pressed="false">Генеративный ИИ</button><button class="filter-button" data-research-filter="limits" aria-pressed="false">Ограничения</button><button class="filter-button" data-research-filter="ethics" aria-pressed="false">Этика и безопасность</button><button class="filter-button" data-research-filter="future" aria-pressed="false">Будущее</button></div>
+        <div class="research-grid">
+            <article class="research-card" data-research-category="education"><span class="research-category">ОБРАЗОВАНИЕ</span><h3>ИИ как учебный инструмент требует человеческого контроля</h3><p>UNESCO рассматривает генеративный ИИ как инструмент, который может поддерживать обучение и исследование, но подчёркивает приватность, возрастную уместность, проверку систем и сохранение самостоятельного мышления.</p><p class="research-takeaway"><strong>Что учитывать:</strong> качество ответа не доказывает, что ученик понял тему. Проси объяснение, проверяй факты и формулируй вывод своими словами.</p><p class="source-meta">UNESCO · руководство по генеративному ИИ в образовании и исследованиях · 2023</p><a class="source-link" href="https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research" target="_blank" rel="noopener noreferrer">Открыть источник ↗</a></article>
+            <article class="research-card" data-research-category="science"><span class="research-category">НАУКА</span><h3>Научная работа ИИ зависит от проверки результата</h3><p>AI Index 2026 описывает рост применения ИИ в биологии, физике и других областях. В том же отчёте отмечены слабые результаты ряда агентов на задачах воспроизведения научных работ.</p><p class="research-takeaway"><strong>Что учитывать:</strong> правдоподобная гипотеза или сгенерированный анализ не заменяют воспроизводимый эксперимент и экспертную проверку.</p><p class="source-meta">Stanford HAI · AI Index Report 2026, глава Science · 2026</p><a class="source-link" href="https://hai.stanford.edu/ai-index/2026-ai-index-report/science" target="_blank" rel="noopener noreferrer">Открыть обзор главы ↗</a></article>
+            <article class="research-card" data-research-category="medicine"><span class="research-category">МЕДИЦИНА</span><h3>Высокий балл модели не гарантирует клиническую пользу</h3><p>Stanford HAI отмечает прогресс ИИ в медицинских задачах и одновременно разрыв между результатами тестов и доказанным эффектом в клинической практике. WHO отдельно рассматривает риски мультимодальных моделей для здравоохранения.</p><p class="research-takeaway"><strong>Что учитывать:</strong> медицинские решения требуют проверенных клинических данных и участия специалистов; чат-бот не заменяет врача.</p><p class="source-meta">Stanford HAI · AI Index Report 2026, глава Medicine · 2026; WHO · руководство по мультимодальным моделям · 2025</p><a class="source-link" href="https://hai.stanford.edu/ai-index/2026-ai-index-report/medicine" target="_blank" rel="noopener noreferrer">Stanford HAI: медицина ↗</a><a class="source-link secondary-source" href="https://www.who.int/publications/i/item/9789240084759">WHO: руководство ↗</a></article>
+            <article class="research-card" data-research-category="generative"><span class="research-category">ГЕНЕРАТИВНЫЙ ИИ</span><h3>Генерация — это создание вероятного продолжения, а не проверка истины</h3><p>Генеративные системы создают текст, изображения и другие материалы на основе выученных закономерностей. UNESCO рекомендует критически оценивать выводы таких систем, их влияние на обучение и разнообразие точек зрения.</p><p class="research-takeaway"><strong>Практика:</strong> разделяй ответ на отдельные утверждения и ищи независимые подтверждения ключевых фактов.</p><p class="source-meta">UNESCO · Guidance for generative AI in education and research · 2023</p><a class="source-link" href="https://unesdoc.unesco.org/ark:/48223/pf0000386693" target="_blank" rel="noopener noreferrer">Открыть публикацию ↗</a></article>
+            <article class="research-card" data-research-category="limits"><span class="research-category">ОГРАНИЧЕНИЯ</span><h3>Оценка на тестах и надёжность в реальной задаче — разные вещи</h3><p>AI Index 2026 сообщает о моделях, которые хорошо справляются с отдельными бенчмарками, но теряют точность на воспроизведении исследований и прикладных задачах. Важны условия теста, данные и границы применения.</p><p class="research-takeaway"><strong>Вывод:</strong> у результата всегда есть область применимости. Проверяй, совпадает ли задача тестирования с реальным использованием.</p><p class="source-meta">Stanford HAI · AI Index Report 2026, главы Science и Responsible AI · 2026</p><a class="source-link" href="https://hai.stanford.edu/ai-index/2026-ai-index-report/science" target="_blank" rel="noopener noreferrer">Открыть обзор главы ↗</a><a class="source-link secondary-source" href="https://www.nist.gov/itl/ai-risk-management-framework">NIST: рамка управления рисками ↗</a></article>
+            <article class="research-card" data-research-category="ethics"><span class="research-category">ЭТИКА И БЕЗОПАСНОСТЬ</span><h3>Безопасность нужно учитывать на всём жизненном цикле</h3><p>OECD обновила свои принципы ИИ в 2024 году: они включают права человека, прозрачность, надёжность, безопасность и ответственность. NIST публикует добровольные подходы к оценке и управлению рисками; актуальная версия 2.0 находится в статусе проекта.</p><p class="research-takeaway"><strong>Практика:</strong> не отправляй конфиденциальные данные незнакомым сервисам и проверяй, как они используют ввод.</p><p class="source-meta">OECD · AI Principles, обновлены в 2024; NIST · проект SI RMF 2.0 · 9 декабря 2026</p><a class="source-link" href="https://www.oecd.org/en/topics/ai-principles.html" target="_blank" rel="noopener noreferrer">Принципы OECD ↗</a><a class="source-link secondary-source" href="https://www.nist.gov/itl/ai-risk-management-framework">NIST: рамка и обновление ↗</a></article>
+            <article class="research-card" data-research-category="future"><span class="research-category">БУДУЩЕЕ</span><h3>Прогнозы лучше рассматривать как сценарии</h3><p>Отчёт Stanford HAI показывает, что развитие ИИ охватывает разные области и сопровождается изменениями в экономике, исследованиях и управлении. Эти данные описывают наблюдаемую динамику, но сами по себе не позволяют точно предсказать будущее.</p><p class="research-takeaway"><strong>Вопрос для размышления:</strong> какие навыки останутся важными, если часть задач будет автоматизирована? Сравнивай несколько сценариев и учитывай неопределённость.</p><p class="source-meta">Stanford HAI · AI Index Report 2026 · опубликован в 2026</p><a class="source-link" href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener noreferrer">Открыть отчёт ↗</a></article>
+        </div>
+    </section>
+
+    <section class="project-info" id="project-info"><div class="section-label">08 / О ПРОЕКТЕ</div><h2>Учись пользоваться ИИ <span>осознанно</span></h2><p>AI Education — независимый учебный проект. Сценарные помощники и лабораторные эксперименты работают прямо в браузере, не обращаются к внешним моделям и не сохраняют ответы пользователя.</p><p>Материалы сайта помогают освоить базовые принципы проверки. Для важных решений всегда обращайся к профильным специалистам и первоисточникам.</p><a class="text-link" href="#ai-investigation">Попробовать расследование ↗</a></section>
+
+    <section class="final-section">
+        <p>THE FUTURE IS ALREADY HERE</p>
+        <h2>Но понимаем ли мы его?</h2>
+        <a href="#sections" class="text-link">Продолжить исследование ↗</a>
+    </section>
+
+</main>
+
+<footer id="footer">
+    <a href="#top" class="logo">◈ AI EDUCATION</a>
+    <span>УЧЕБНЫЙ ПРОЕКТ · AI EDUCATION</span>
+</footer>
+
+</body>
+</html>
+
